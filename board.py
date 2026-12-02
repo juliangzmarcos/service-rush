@@ -1,9 +1,16 @@
 import pyxel
+import json
 
 
 class Board:
-    def __init__(self):
-        pyxel.init(192, 176, title="Service Rush", fps=30, display_scale=4)
+    def __init__(self, config_path: str): 
+        """ `config_path` receives the path of the config json from the object 
+        created in main.py
+        """
+        with open(config_path, "r") as file:
+            data = json.load(file)  # transforms .json text -> python
+        pyxel.init(*data["board_size"], title="Service Rush",
+                   fps=data["fps"], display_scale=4)
         pyxel.load("assets/service-rush.pyxres")
         pyxel.run(self.update, self.draw)
 
