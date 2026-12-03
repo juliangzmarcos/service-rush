@@ -1,5 +1,6 @@
 import pyxel
 import json
+from service_board import ServiceBoard
 
 
 class Board:
@@ -9,6 +10,7 @@ class Board:
         """
         with open(config_path, "r") as file:
             data = json.load(file)  # transforms .json text -> python
+        self.__service_board = ServiceBoard(data["service"])
         pyxel.init(*data["board_size"], title="Service Rush",
                    fps=data["fps"], display_scale=4)
         pyxel.load("assets/service-rush.pyxres")
