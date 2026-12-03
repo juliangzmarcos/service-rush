@@ -22,16 +22,18 @@
         "walking1_rushed": [0, 208, 0, 16, 16],
         "walking2_rushed": [0, 224, 0, 16, 16],
         "carry_rushed": [0, 240, 0, 16, 16]
-    },
-    "recipes": {
+    }
+},
+
+"recipes": {
     "gazpacho": {
         "ingredients": [["tomato", "chopped"],
-                      ["onion", "chopped"]],
+                       ["onion", "chopped"]],
         "equipment": "blender",
         "points": 10,
         "time_limit":48,
-        "penalty": 5 },
-
+        "penalty": 5 
+    },
     "spanish_omelette":{
         "ingredients": [["potato", "chopped"],
                         ["onion", "chopped"],
@@ -39,26 +41,24 @@
         "equipment": "pan",
         "points": 12,
         "time_limit":60,
-        "penalty": 6 },
-
+        "penalty": 6 
+    },
     "broken_eggs_with_chorizo":{
-            "ingredients": [["potato", "chopped"],
-                            ["chorizo", "chopped"],
-                            ["egg", "whole"]],
-            "equipment": "pan",
-            "points": 12,
-            "time_limit":60,
-            "penalty": 6 }
-
+        "ingredients": [["potato", "chopped"],
+                        ["chorizo", "chopped"],
+                        ["egg", "whole"]],
+        "equipment": "pan",
+        "points": 12,
+        "time_limit":60,
+        "penalty": 6
+    }
 },
 
-    "service": {
+"service": {
       "duration": 180,
       "max_waiting_orders" : 3,
       "initial_score": 0,
       "initial_failures": 0,
       "max_failures": 3
     }
-
-}
 }
