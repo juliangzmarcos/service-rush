@@ -12,6 +12,7 @@ class Board:
             data = json.load(file)  # transforms .json text -> python
         self.__service_board = ServiceBoard(data["service"])
         self.__sprites = data["sprites"]
+        self.__chef_positions = data["chef_positions"]
         pyxel.init(*data["board_size"], title="Service Rush",
                    fps=data["fps"], display_scale=4)
         pyxel.load("assets/service-rush.pyxres")
@@ -23,5 +24,6 @@ class Board:
 
     def draw(self):
         pyxel.cls(0)
-        pyxel.blt(80, 100, *self.__sprites["chef1"]["front"])
+        pyxel.blt(*self.__chef_positions["chef1"], *self.__sprites["chef1"]["front"])
+        pyxel.blt(*self.__chef_positions["chef2"], *self.__sprites["chef2"]["front"])
 
