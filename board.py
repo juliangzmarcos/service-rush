@@ -13,6 +13,7 @@ class Board:
         self.__service_board = ServiceBoard(data["service"])
         self.__sprites = data["sprites"]
         self.__chef_positions = data["chef_positions"]
+        self.__kitchen = data["kitchen"]
         pyxel.init(*data["board_size"], title="Service Rush",
                    fps=data["fps"], display_scale=4)
         pyxel.load("assets/service-rush.pyxres")
@@ -26,4 +27,5 @@ class Board:
         pyxel.cls(0)
         pyxel.blt(*self.__chef_positions["chef1"], *self.__sprites["chef1"]["front"])
         pyxel.blt(*self.__chef_positions["chef2"], *self.__sprites["chef2"]["front"])
+
 
