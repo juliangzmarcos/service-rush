@@ -25,7 +25,13 @@ class Board:
 
     def draw(self):
         pyxel.cls(0)
+        for row in range(len(self.__kitchen)):
+            for col in range(len(self.__kitchen[row])): # row comes from the outer for: one row at a time
+                tile = self.__kitchen[row][col]
+                pyxel.blt((col * 16), (32 + row * 16), *self.__sprites["tiles"][tile])
+
         pyxel.blt(*self.__chef_positions["chef1"], *self.__sprites["chef1"]["front"])
         pyxel.blt(*self.__chef_positions["chef2"], *self.__sprites["chef2"]["front"])
+
 
 
