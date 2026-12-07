@@ -14,6 +14,7 @@ class Board:
         self.__sprites = data["sprites"]
         self.__chef_positions = data["chef_positions"]
         self.__kitchen = data["kitchen"]
+        self.__transparent_color = data["transparent_color"]
         pyxel.init(*data["board_size"], title="Service Rush",
                    fps=data["fps"], display_scale=4)
         pyxel.load("assets/service-rush.pyxres")
@@ -30,8 +31,8 @@ class Board:
                 tile = self.__kitchen[row][col]
                 pyxel.blt((col * 16), (32 + row * 16), *self.__sprites["tiles"][tile])
 
-        pyxel.blt(*self.__chef_positions["chef1"], *self.__sprites["chef1"]["front"])
-        pyxel.blt(*self.__chef_positions["chef2"], *self.__sprites["chef2"]["front"])
+        pyxel.blt(*self.__chef_positions["chef1"], *self.__sprites["chef1"]["front"], colkey = self.__transparent_color)
+        pyxel.blt(*self.__chef_positions["chef2"], *self.__sprites["chef2"]["front"], colkey = self.__transparent_color)
 
 
 
