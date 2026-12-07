@@ -27,7 +27,20 @@
     "tiles": {
         "floor": [0, 0, 64, 16, 16],
         "worktop": [0, 16, 64, 16, 16],
-        "wall": [0, 32, 64, 16, 16]
+        "wall": [0, 32, 64, 16, 16],
+        "pass": [0, 48, 64, 16, 16],
+        "board": [0, 80, 64, 16, 16],
+        "blender": [0, 96, 64, 16, 16],
+        "pan": [0, 112, 64, 16, 16],
+        "bin": [0, 160, 64, 16, 16],
+        "plates": [0, 128, 64, 16, 16],
+        "serve": [0, 144, 64, 16, 16],
+        "sink": [0, 176, 64, 16, 16],
+        "onion": [0, 64, 64, 16, 16],
+        "egg": [0, 64, 64, 16, 16],
+        "chorizo": [0, 64, 64, 16, 16],
+        "tomato": [0, 64, 64, 16, 16],
+        "potato": [0, 64, 64, 16, 16]
     }
 },
 
@@ -37,15 +50,15 @@
 },
 
 "kitchen": [
-    ["worktop", "worktop", "worktop", "worktop", "worktop", "worktop", "worktop", "worktop", "worktop", "worktop", "worktop", "worktop"],
+    ["onion", "egg", "chorizo", "worktop", "board", "worktop", "blender", "worktop", "worktop", "worktop", "worktop", "serve"],
     ["floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor"],
     ["floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor"],
     ["floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor"],
-    ["wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall", "wall"],
+    ["wall", "pass", "wall", "pass", "wall", "bin", "wall", "pass", "wall", "sink", "pass", "wall"],
     ["floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor"],
     ["floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor"],
     ["floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor", "floor"],
-    ["worktop", "worktop", "worktop", "worktop", "worktop", "worktop", "worktop", "worktop", "worktop", "worktop", "worktop", "worktop"]
+    ["tomato", "potato", "worktop", "worktop", "worktop", "board", "worktop", "pan", "worktop", "plates", "worktop", "worktop"]
 ],
 
 "recipes": {
