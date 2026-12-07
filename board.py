@@ -26,6 +26,14 @@ class Board:
 
     def draw(self):
         pyxel.cls(0)
+        pyxel.rect(0, 0, 192, 32, 1)
+        pyxel.blt(96, 8, *self.__sprites["service_board"]["star"], colkey = self.__transparent_color)
+        pyxel.text(114, 13, str(self.__service_board.score), 7)
+        pyxel.blt(128, 8, *self.__sprites["service_board"]["failure"], colkey = self.__transparent_color)
+        pyxel.text(146, 13, str(self.__service_board.failures), 7)
+        pyxel.blt(160, 8, *self.__sprites["service_board"]["clock"], colkey = self.__transparent_color)
+        pyxel.text(178, 13, str(self.__service_board.time_left), 7)
+
         for row in range(len(self.__kitchen)):
             for col in range(len(self.__kitchen[row])): # row comes from the outer for: one row at a time
                 tile = self.__kitchen[row][col]
@@ -33,6 +41,9 @@ class Board:
 
         pyxel.blt(*self.__chef_positions["chef1"], *self.__sprites["chef1"]["front"], colkey = self.__transparent_color)
         pyxel.blt(*self.__chef_positions["chef2"], *self.__sprites["chef2"]["front"], colkey = self.__transparent_color)
+
+
+
 
 
 
