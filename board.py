@@ -11,7 +11,7 @@ class Board:
         """
         with open(config_path, "r") as file:
             data = json.load(file)  # transforms .json text -> python
-        self.__service_board = ServiceBoard(data["service"])
+        self.__service_board = ServiceBoard(data["service"], data["recipes"], data["fps"]) #added data recipes and fps bc by changing the constructor of ServiceBoard, it now requires these two arguments as well
         self.__sprites = data["sprites"]
         self.__kitchen = data["kitchen"]
         self.__transparent_color = data["transparent_color"]

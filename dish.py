@@ -15,7 +15,7 @@
 #   a piece of equipment, one element per station, and nothing dropped on the floor."
 
 
-import pyxel
+
 from ingredient import Ingredient
 
 class Dish:
