@@ -50,8 +50,8 @@
 },
 
 "chef_positions": {
-    "chef1": [88, 64],
-    "chef2": [88, 128]
+    "chef1": [80, 64],
+    "chef2": [80, 128]
 },
 
 "kitchen": [

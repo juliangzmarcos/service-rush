@@ -1,6 +1,7 @@
 import pyxel
 import json
 from service_board import ServiceBoard
+from chef import Chef
 
 
 class Board:
@@ -12,9 +13,10 @@ class Board:
             data = json.load(file)  # transforms .json text -> python
         self.__service_board = ServiceBoard(data["service"])
         self.__sprites = data["sprites"]
-        self.__chef_positions = data["chef_positions"]
         self.__kitchen = data["kitchen"]
         self.__transparent_color = data["transparent_color"]
+        self.__chef1 = Chef(*data["chef_positions"]["chef1"])
+        self.__chef2 = Chef(*data["chef_positions"]["chef2"])
         pyxel.init(*data["board_size"], title="Service Rush",
                    fps=data["fps"], display_scale=4)
         pyxel.load("assets/service-rush.pyxres")
@@ -39,8 +41,8 @@ class Board:
                 tile = self.__kitchen[row][col]
                 pyxel.blt((col * 16), (32 + row * 16), *self.__sprites["tiles"][tile])
 
-        pyxel.blt(*self.__chef_positions["chef1"], *self.__sprites["chef1"]["front"], colkey = self.__transparent_color)
-        pyxel.blt(*self.__chef_positions["chef2"], *self.__sprites["chef2"]["front"], colkey = self.__transparent_color)
+        pyxel.blt(self.__chef1.x, self.__chef1.y, *self.__sprites["chef1"]["front"], colkey = self.__transparent_color)
+        pyxel.blt(self.__chef2.x, self.__chef2.y, *self.__sprites["chef2"]["front"], colkey = self.__transparent_color)
 
 
 
