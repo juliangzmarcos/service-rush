@@ -4,6 +4,7 @@ class Chef:
         """
         self.__x = x
         self.__y = y
+        self.__facing = "down"
 
     @property
     def x(self):
@@ -12,6 +13,10 @@ class Chef:
     @property
     def y(self):
         return self.__y
+
+    @property
+    def facing(self):
+        return self.__facing
 
     def move(self, direction: str):
         """ Moves the chef one tile in the given direction. X and Y are private attributes
@@ -42,4 +47,15 @@ class Chef:
             return ((self.__x + 16),(self.__y))
         else:
             raise ValueError("The given direction is not valid")
+
+    def turn(self, direction: str):
+        """ Checks if the direction is valid and, if it is, saves it as the 
+        direction the chef is facing.
+        """
+        if direction in ["up", "down", "left", "right"]:
+            self.__facing = direction
+            
+        else:
+            raise ValueError("The given direction is not valid")
+            
         

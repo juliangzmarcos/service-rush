@@ -79,6 +79,7 @@ class Board:
     def __move_chef(self, chef, direction: str):
         """ Moves the chef in the given direction, but only if the next tile is floor
         """
+        chef.turn(direction)
         if self.__is_floor(*chef.next_position(direction)) == True:
             chef.move(direction)
 
