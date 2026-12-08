@@ -26,6 +26,25 @@ class Board:
         if pyxel.btn(pyxel.KEY_Q):
             pyxel.quit()
 
+        if pyxel.btnp(pyxel.KEY_W):
+            self.__chef1.move("up")
+        elif pyxel.btnp(pyxel.KEY_S):
+            self.__chef1.move("down")
+        elif pyxel.btnp(pyxel.KEY_A):
+            self.__chef1.move("left")
+        elif pyxel.btnp(pyxel.KEY_D):
+            self.__chef1.move("right")
+
+        if pyxel.btnp(pyxel.KEY_UP):
+            self.__chef2.move("up")
+        elif pyxel.btnp(pyxel.KEY_DOWN):
+            self.__chef2.move("down")
+        elif pyxel.btnp(pyxel.KEY_LEFT):
+            self.__chef2.move("left")
+        elif pyxel.btnp(pyxel.KEY_RIGHT):
+            self.__chef2.move("right")
+        
+
     def draw(self):
         pyxel.cls(0)
         pyxel.rect(0, 0, 192, 32, 1)
