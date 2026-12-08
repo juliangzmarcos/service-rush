@@ -109,9 +109,6 @@ class Dish:
         if ingredient in self.ingredients:
             self.ingredients.remove(ingredient)
 
-    def draw(self):
-        pyxel.blt(self.x, self.y, *self.image, 0)
-
     def empty_dish(self):
         self.ingredients=[]
         self.preparation=None

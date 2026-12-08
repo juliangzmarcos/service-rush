@@ -1,8 +1,8 @@
 class Order:
     """This class represents a customer order"""
-    def __init__(self, recipe_name: str, recipes: dict):
+    def __init__(self, recipe_name: str, recipe: dict):
         self.recipe_name=recipe_name
-        self.recipe=recipes
+        self.recipe=recipe
         self.time_left = self.time_limit
 
     @property
