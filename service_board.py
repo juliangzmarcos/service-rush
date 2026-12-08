@@ -120,7 +120,7 @@ class ServiceBoard:
                         self.add_order(order)
                         self.__orders_generated += 1
 
-    def order_match(self, dish: Dish) -> Order|None:
+    def order_match(self, dish: Dish) -> Order:
         if not isinstance(dish, Dish):
             raise TypeError("The first argument must be a Dish object")
 

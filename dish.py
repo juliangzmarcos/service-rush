@@ -80,7 +80,7 @@ class Dish:
 
     #property and setter for the cooked/prepared dishes after they've been cooked in the pan or blender
     @property
-    def preparation(self)-> str|None:
+    def preparation(self)-> str:
         return self.__preparation
 
     @preparation.setter
