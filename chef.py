@@ -28,4 +28,18 @@ class Chef:
             self.__x += 16
         else:
             raise ValueError("The given direction is not valid")
+
+    def next_position(self, direction: str):
+        """ Returns the next position that the user is triying to go
+        """
+        if direction == "up":
+            return ((self.__x),(self.__y - 16))
+        elif direction == "down":
+            return ((self.__x),(self.__y + 16))
+        elif direction == "left":
+            return ((self.__x - 16),(self.__y))
+        elif direction == "right":
+            return ((self.__x + 16),(self.__y))
+        else:
+            raise ValueError("The given direction is not valid")
         

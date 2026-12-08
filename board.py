@@ -27,22 +27,23 @@ class Board:
             pyxel.quit()
 
         if pyxel.btnp(pyxel.KEY_W):
-            self.__chef1.move("up")
+            self.__move_chef(self.__chef1, "up")
         elif pyxel.btnp(pyxel.KEY_S):
-            self.__chef1.move("down")
+            self.__move_chef(self.__chef1, "down")
         elif pyxel.btnp(pyxel.KEY_A):
-            self.__chef1.move("left")
+            self.__move_chef(self.__chef1, "left")
         elif pyxel.btnp(pyxel.KEY_D):
-            self.__chef1.move("right")
+            self.__move_chef(self.__chef1, "right")
 
         if pyxel.btnp(pyxel.KEY_UP):
-            self.__chef2.move("up")
+            self.__move_chef(self.__chef2, "up")
         elif pyxel.btnp(pyxel.KEY_DOWN):
-            self.__chef2.move("down")
+            self.__move_chef(self.__chef2, "down")
         elif pyxel.btnp(pyxel.KEY_LEFT):
-            self.__chef2.move("left")
+            self.__move_chef(self.__chef2, "left")
         elif pyxel.btnp(pyxel.KEY_RIGHT):
-            self.__chef2.move("right")
+            self.__move_chef(self.__chef2, "right")
+
         
 
     def draw(self):
@@ -62,6 +63,25 @@ class Board:
 
         pyxel.blt(self.__chef1.x, self.__chef1.y, *self.__sprites["chef1"]["front"], colkey = self.__transparent_color)
         pyxel.blt(self.__chef2.x, self.__chef2.y, *self.__sprites["chef2"]["front"], colkey = self.__transparent_color)
+
+    def __is_floor(self, x: int, y: int):
+        """ Private method because we won't use this method outside board. It returns whether the
+        tile is floor or not (True/False)
+        """            
+        col = x // 16
+        row = (y - 32) // 16
+        if col < 0 or col >= len(self.__kitchen[0]):
+            return False
+        if row < 0 or row >= len(self.__kitchen):
+            return False
+        return self.__kitchen[row][col] == "floor"
+
+    def __move_chef(self, chef, direction: str):
+        """ Moves the chef in the given direction, but only if the next tile is floor
+        """
+        if self.__is_floor(*chef.next_position(direction)) == True:
+            chef.move(direction)
+
 
 
 
