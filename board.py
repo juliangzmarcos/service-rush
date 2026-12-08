@@ -26,6 +26,8 @@ class Board:
         if pyxel.btn(pyxel.KEY_Q):
             pyxel.quit()
 
+        self.__service_board.update()
+
         if pyxel.btnp(pyxel.KEY_W):
             self.__move_chef(self.__chef1, "up")
         elif pyxel.btnp(pyxel.KEY_S):
