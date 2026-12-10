@@ -49,4 +49,4 @@ class DishStack(Station):
         """ Gives the chef a new empty dish if his hands are free
         """
         if chef.hands_free:
-            chef.pick_up(Dish(0, 0)) # Dish still asks for x and y; we use (0, 0) until Mimi removes them
+            chef.pick_up(Dish())

@@ -124,7 +124,7 @@ class Board:
             pyxel.blt(chef.x, chef.y, *sprites["front"], colkey = self.__transparent_color)
         else:
             pyxel.blt(chef.x, chef.y, *sprites["carry"], colkey = self.__transparent_color)
-            pyxel.blt(chef.x, (chef.y - 10), *chef.holding.image, colkey = self.__transparent_color)
+            pyxel.blt(chef.x, (chef.y - 10), *self.__sprites["dishes"]["empty"], colkey = self.__transparent_color)
 
 
 
