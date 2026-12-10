@@ -1,67 +1,9 @@
-# ⚠️ TODO block — quotes from the statement (v1.6) to guide you.
-# Delete it and write your OWN comments before submitting (-0.25 if comments are missing).
-# Write all the code yourselves: no AI in the code (statement, section 6).
-#
-# DISH
-# - "A preparation is served on a dish, and a dish is the only way to take anything
-#   out of a piece of equipment. A dish is either empty or full, and only a full dish
-#   completes an order."
-# - "Each chef works with a single dish: the ingredients are added to it, taken to
-#   the equipment and taken out again in the same dish."
-# - Stack of dishes: lower zone, unlimited, only Chef 2 takes them.
-# - Sprint 1: "Dishes should have a sprite when empty and one for each finished
-#   recipe."
-# - Sprint 3: "Implement carrying: one dish per chef, a dish to take anything out of
-#   a piece of equipment, one element per station, and nothing dropped on the floor."
-
-
-
 from ingredient import Ingredient
 
 class Dish:
-    def __init__(self, x:int, y:int):
-        self.x=x
-        self.y=y
+    def __init__(self):
         self.ingredients=[]
-        self.preparation= None
-
-    @property
-    def x(self) -> int:
-        return self.__x
-
-    @x.setter
-    def x(self, value: int):
-        if not isinstance(value, int):
-            raise TypeError("The x coordinate must be an integer")
-        elif value < 0:
-            raise ValueError("The x coordinate must be a positive integer")
-        else:
-            self.__x = value
-
-    @property
-    def y(self) -> int:
-        return self.__y
-
-    @y.setter
-    def y(self, value: int):
-        if not isinstance(value, int):
-            raise TypeError("The y coordinate must be an integer")
-        elif value < 0:
-            raise ValueError("The y coordinate must be a positive integer")
-        else:
-            self.__y = value
-
-    @property
-    def image(self)->tuple:
-        images={
-            None : (0,0,48,16,16),
-            "gazpacho" : (0,16,48,16,16),
-            "spanish_omelette" : (0,32,48,16,16),
-            "broken_eggs_with_chorizo" : (0,48,48,16,16),
-            "blended_mess" : (0,64,48,16,16),
-            "cooked_mess" : (0,80,48,16,16),}
-        return images[self.preparation]
-
+        self.preparation=None
 
     @property
     def ingredients(self)->list:
@@ -112,3 +54,30 @@ class Dish:
     def empty_dish(self):
         self.ingredients=[]
         self.preparation=None
+
+    def prepare(self, equipment, recipes):
+        ingredients = []
+
+        for ingredient in self.ingredients:
+            ingredients.append((ingredient.name, ingredient.preparation))
+
+        for recipe_name in recipes:
+            recipe = recipes[recipe_name]
+
+            if recipe["equipment"] == equipment:
+                recipe_ingredients = []
+
+                for item in recipe["ingredients"]:
+                    recipe_ingredients.append(tuple(item))
+
+                if sorted(ingredients) == sorted(recipe_ingredients):
+                    self.preparation = recipe_name
+                    self.ingredients = []
+                    return
+
+        if equipment == "blender":
+            self.preparation = "blended_mess"
+        elif equipment == "pan":
+            self.preparation = "cooked_mess"
+
+        self.ingredients = []
