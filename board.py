@@ -2,6 +2,7 @@ import pyxel
 import json
 from service_board import ServiceBoard
 from chef import Chef
+from station import Station
 
 
 class Board:
@@ -14,6 +15,8 @@ class Board:
         self.__service_board = ServiceBoard(data["service"], data["recipes"], data["fps"]) #added data recipes and fps bc by changing the constructor of ServiceBoard, it now requires these two arguments as well
         self.__sprites = data["sprites"]
         self.__kitchen = data["kitchen"]
+        self.__stations = {}
+        self.__create_stations()
         self.__transparent_color = data["transparent_color"]
         self.__chef1 = Chef(*data["chef_positions"]["chef1"])
         self.__chef2 = Chef(*data["chef_positions"]["chef2"])
@@ -97,6 +100,14 @@ class Board:
             return "wall"
         return self.__kitchen[row][col]
 
+    def __create_stations(self):
+        """ Goes through the kitchen map and creates a station for every tile that is not floor
+        or wall and saves it in the dictionary, with its position in pixels as the key.
+        """
+        for row in range(len(self.__kitchen)):
+            for col in range(len(self.__kitchen[row])): # row comes from the outer for: one row at a time
+                if self.__kitchen[row][col] != "floor" and self.__kitchen[row][col] != "wall":
+                    self.__stations[((col * 16), (32 + row * 16))] = Station()
 
 
 
