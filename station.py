@@ -1,3 +1,5 @@
+from dish import Dish
+
 class Station:
     """ A fixed place in the kitchen, that holds an item at a time.
     """
@@ -40,3 +42,11 @@ class Station:
             self.put(chef.drop())
 
 
+class DishStack(Station):
+    """ A stack of plates that never runs out
+    """
+    def use(self, chef):
+        """ Gives the chef a new empty dish if his hands are free
+        """
+        if chef.hands_free:
+            chef.pick_up(Dish(0, 0)) # Dish still asks for x and y; we use (0, 0) until Mimi removes them
