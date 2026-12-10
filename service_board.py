@@ -26,6 +26,8 @@ class ServiceBoard:
         self.__seconds_passed = 0
         self.__orders_generated = 0
 
+        self.__level = 1
+
     @property
     def waiting_orders(self) -> list:
         return self.__waiting_orders
@@ -57,6 +59,10 @@ class ServiceBoard:
     @property
     def service_finished(self)->bool:
         return self.__time_left == 0 or self.game_over
+
+    @property
+    def level(self) -> int:
+        return self.__level
 
     def add_order(self, order:Order):
         if not isinstance(order, Order):
@@ -93,6 +99,9 @@ class ServiceBoard:
         if self.__frame_counter%self.__fps==0:
             self.__seconds_passed+=1
             self.__time_left=max(0, self.__duration - self.__seconds_passed)
+            if self.__time_left == 0:
+                self.__waiting_orders = []
+                return
 
             # Decrease the remaining time of every waiting order.
             for order in self.waiting_orders.copy():
@@ -102,14 +111,13 @@ class ServiceBoard:
                     self.lose_order(order)
                     if self.game_over:
                         return
-
             # Stop generating orders if the maximum number of failures is reached.
             if self.game_over:
                 return
 
             #the following is to generate new orders at the set intervals
-            if self.__orders_generated < self.__orders_per_level:
-                interval = (self.__duration - self.__first_order_delay) / self.__orders_per_level
+            if self.__orders_generated < self.__orders_per_level + self.__level - 1:
+                interval = (self.__duration - self.__first_order_delay) / (self.__orders_per_level + self.__level - 1)
                 next_order_time = self.__first_order_delay + self.__orders_generated * interval
 
                 if self.__seconds_passed >= next_order_time:
@@ -142,3 +150,20 @@ class ServiceBoard:
             self.order_complete(order)          
         else: 
             self.register_failure()
+
+    def bin_dish(self, dish: Dish):
+        if not isinstance(dish, Dish):
+            raise TypeError("Should be a Dish object")
+
+        dish.empty_dish()
+
+    def start_next_level(self):
+        if self.game_over:
+            return
+
+        self.__level += 1
+        self.__waiting_orders = []
+        self.__time_left = self.__duration
+        self.__frame_counter = 0
+        self.__seconds_passed = 0
+        self.__orders_generated = 0
