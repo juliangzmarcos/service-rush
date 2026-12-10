@@ -49,12 +49,11 @@ class Board:
         elif pyxel.btnp(pyxel.KEY_RIGHT):
             self.__move_chef(self.__chef2, "right")
 
-        if pyxel.btnp(pyxel.KEY_LSHIFT): # For now it only prints the tile in front of the chef
-            print(self.__tile_at(*self.__chef1.facing_position()))
+        if pyxel.btnp(pyxel.KEY_LSHIFT): # Action key: the chef uses the station in front of him.
+            self.__use_station(self.__chef1)
 
-        if pyxel.btnp(pyxel.KEY_RSHIFT): # For now it only prints the tile in front of the chef
-            print(self.__tile_at(*self.__chef2.facing_position()))
-
+        if pyxel.btnp(pyxel.KEY_RSHIFT): # Action key: the chef uses the station in front of him.
+            self.__use_station(self.__chef2)
         
 
     def draw(self):
@@ -110,7 +109,12 @@ class Board:
                     self.__stations[((col * 16), (32 + row * 16))] = Station()
 
 
-
+    def __use_station(self, chef):
+        """ if there is a station in front of the chef it calls its use method.
+        """
+        position = chef.facing_position()
+        if position in self.__stations:
+            self.__stations[position].use(chef)
 
 
 
