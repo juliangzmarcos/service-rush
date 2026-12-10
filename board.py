@@ -71,8 +71,8 @@ class Board:
                 tile = self.__kitchen[row][col]
                 pyxel.blt((col * 16), (32 + row * 16), *self.__sprites["tiles"][tile])
 
-        pyxel.blt(self.__chef1.x, self.__chef1.y, *self.__sprites["chef1"]["front"], colkey = self.__transparent_color)
-        pyxel.blt(self.__chef2.x, self.__chef2.y, *self.__sprites["chef2"]["front"], colkey = self.__transparent_color)
+        self.__draw_chef(self.__chef1, self.__sprites["chef1"])
+        self.__draw_chef(self.__chef2, self.__sprites["chef2"])
 
     def __is_floor(self, x: int, y: int):
         """ Private method because we won't use this method outside board. It returns whether the
@@ -118,6 +118,16 @@ class Board:
         position = chef.facing_position()
         if position in self.__stations:
             self.__stations[position].use(chef)
+
+    def __draw_chef(self, chef, sprites):
+        if chef.hands_free:
+            pyxel.blt(chef.x, chef.y, *sprites["front"], colkey = self.__transparent_color)
+        else:
+            pyxel.blt(chef.x, chef.y, *sprites["carry"], colkey = self.__transparent_color)
+            pyxel.blt(chef.x, (chef.y - 10), *chef.holding.image, colkey = self.__transparent_color)
+
+
+
 
 
 
