@@ -73,12 +73,16 @@ class Chef:
         return self.next_position(self.__facing)
 
     def pick_up(self, item: "Dish"):
+        """ Picks up an item, only if his hands are free, otherwise raises
+        a value error"""
         if self.hands_free:
             self.__holding = item
         else:
             raise ValueError("The chef is already holding something")
 
     def drop(self):
+        """ Leaves what the chef is carrying and returns it
+        """
         item = self.__holding
         self.__holding = None
         return item
