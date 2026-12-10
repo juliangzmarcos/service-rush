@@ -2,7 +2,7 @@ import pyxel
 import json
 from service_board import ServiceBoard
 from chef import Chef
-from station import Station
+from station import Station, DishStack
 
 
 class Board:
@@ -106,7 +106,10 @@ class Board:
         for row in range(len(self.__kitchen)):
             for col in range(len(self.__kitchen[row])): # row comes from the outer for: one row at a time
                 if self.__kitchen[row][col] != "floor" and self.__kitchen[row][col] != "wall":
-                    self.__stations[((col * 16), (32 + row * 16))] = Station()
+                    if self.__kitchen[row][col] == "plates":
+                        self.__stations[((col * 16), (32 + row * 16))] = DishStack()
+                    else:
+                        self.__stations[((col * 16), (32 + row * 16))] = Station()
 
 
     def __use_station(self, chef):
