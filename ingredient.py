@@ -5,7 +5,7 @@ class Ingredient:
     cooked, etc. """
     def __init__(self, name: str):
         self.name = name
-        self.preparation = 'whole'
+        self.preparation = 'raw'
 
 
     @property
@@ -29,14 +29,12 @@ class Ingredient:
 
     @preparation.setter
     def preparation(self, value: str):
-        PREPARATION = ('whole', 'chopped')
+        PREPARATION = ('raw', 'chopped')
 
         if not isinstance(value, str):
             raise TypeError("The preparation state of the ingredient must be a str")
         elif value.lower() not in PREPARATION:
             raise ValueError("The valid preparation states are " + str(PREPARATION))
-        elif self.name=="egg" and value.lower()=="chopped":
-            raise ValueError("The egg cannot be chopped")
         else: 
             self.__preparation = value.lower()
 
@@ -47,7 +45,5 @@ class Ingredient:
         return self.__str__()
 
     def chop(self):
-        if self.name == "egg":
-            raise ValueError("Eggs cannot be chopped")
-        else:
+        if self.name != "egg":
             self.preparation = "chopped"
