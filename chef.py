@@ -72,7 +72,7 @@ class Chef:
         """  
         return self.next_position(self.__facing)
 
-    def pick_up(self, item: "Dish"):
+    def pick_up(self, item):
         """ Picks up an item, only if his hands are free, otherwise raises
         a value error"""
         if self.hands_free:
