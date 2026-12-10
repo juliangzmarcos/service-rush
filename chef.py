@@ -5,6 +5,7 @@ class Chef:
         self.__x = x
         self.__y = y
         self.__facing = "down"
+        self.__holding = None
 
     @property
     def x(self):
@@ -17,6 +18,14 @@ class Chef:
     @property
     def facing(self):
         return self.__facing
+
+    @property
+    def holding(self):
+        return self.__holding
+
+    @property
+    def hands_free(self):
+        return self.__holding == None
 
     def move(self, direction: str):
         """ Moves the chef one tile in the given direction. X and Y are private attributes
@@ -62,4 +71,14 @@ class Chef:
         """ It returns the position of the tile in front of the chef in pixels.
         """  
         return self.next_position(self.__facing)
-        
+
+    def pick_up(self, item: "Dish"):
+        if self.hands_free:
+            self.__holding = item
+        else:
+            raise ValueError("The chef is already holding something")
+
+    def drop(self):
+        item = self.__holding
+        self.__holding = None
+        return item
