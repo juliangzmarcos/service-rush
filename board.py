@@ -46,6 +46,12 @@ class Board:
         elif pyxel.btnp(pyxel.KEY_RIGHT):
             self.__move_chef(self.__chef2, "right")
 
+        if pyxel.btnp(pyxel.KEY_LSHIFT): # For now it only prints the tile in front of the chef
+            print(self.__tile_at(*self.__chef1.facing_position()))
+
+        if pyxel.btnp(pyxel.KEY_RSHIFT): # For now it only prints the tile in front of the chef
+            print(self.__tile_at(*self.__chef2.facing_position()))
+
         
 
     def draw(self):
@@ -70,13 +76,7 @@ class Board:
         """ Private method because we won't use this method outside board. It returns whether the
         tile is floor or not (True/False)
         """            
-        col = x // 16
-        row = (y - 32) // 16
-        if col < 0 or col >= len(self.__kitchen[0]):
-            return False
-        if row < 0 or row >= len(self.__kitchen):
-            return False
-        return self.__kitchen[row][col] == "floor"
+        return self.__tile_at(x, y) == "floor"
 
     def __move_chef(self, chef, direction: str):
         """ Moves the chef in the given direction, but only if the next tile is floor
@@ -84,6 +84,18 @@ class Board:
         chef.turn(direction)
         if self.__is_floor(*chef.next_position(direction)) == True:
             chef.move(direction)
+
+    def __tile_at(self, x: int, y: int):
+        """ Returns the name of the tile at that position or "wall" if the position is outside
+        the kitchen
+        """
+        col = x // 16
+        row = (y - 32) // 16
+        if col < 0 or col >= len(self.__kitchen[0]):
+            return "wall"
+        if row < 0 or row >= len(self.__kitchen):
+            return "wall"
+        return self.__kitchen[row][col]
 
 
 

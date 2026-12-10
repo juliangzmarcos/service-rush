@@ -57,5 +57,9 @@ class Chef:
             
         else:
             raise ValueError("The given direction is not valid")
-            
+
+    def facing_position(self):
+        """ It returns the position of the tile in front of the chef in pixels.
+        """  
+        return self.next_position(self.__facing)
         
