@@ -65,6 +65,11 @@ class Board:
         pyxel.text(146, 13, str(self.__service_board.failures), 7)
         pyxel.blt(160, 8, *self.__sprites["service_board"]["clock"], colkey = self.__transparent_color)
         pyxel.text(178, 13, str(self.__service_board.time_left), 7)
+        orders = self.__service_board.waiting_orders
+        for i in range(len(orders)):
+            order = orders[i]
+            pyxel.blt(8 + i * 28, 4, *self.__sprites["dishes"][order.recipe_name], colkey = self.__transparent_color)
+            pyxel.text(8 + i * 28, 22, str(order.time_left), 7)
 
         for row in range(len(self.__kitchen)):
             for col in range(len(self.__kitchen[row])): # row comes from the outer for: one row at a time
