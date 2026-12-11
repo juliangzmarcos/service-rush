@@ -113,3 +113,17 @@ class Equipment(Station):
         elif not chef.hands_free and not chef.holding.dish_full and not self.is_empty:
             cooked = self.take()
             chef.holding.preparation = cooked.preparation
+
+class Serve(Station):
+    """ The delivery counter: the chef hands in the dish here
+    """
+    def __init__(self, service_board):
+        super().__init__()
+        self.__service_board = service_board
+        
+    def use(self, chef):
+        """ If the chef brings a full dish, it is delivered and disappears
+        """
+        if not chef.hands_free and chef.holding.dish_full:
+            self.__service_board.deliver_dish(chef.holding)
+            chef.drop()
