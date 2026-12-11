@@ -73,7 +73,11 @@ class Board:
         for position in self.__stations:
             station = self.__stations[position]
             if not station.is_empty:
-                self.__draw_dish(station.content, *position)
+                if isinstance(station, ChoppingBoard):
+                    for ingredient in station.content:
+                        self.__draw_ingredient(ingredient, *position)
+                else:
+                    self.__draw_dish(station.content, *position)
 
         self.__draw_chef(self.__chef1, self.__sprites["chef1"])
         self.__draw_chef(self.__chef2, self.__sprites["chef2"])
@@ -138,6 +142,15 @@ class Board:
 
     def __draw_dish(self, dish, x, y):
         pyxel.blt(x, y, *self.__sprites["dishes"]["empty"], colkey = self.__transparent_color)
+        for ingredient in dish.ingredients:
+            self.__draw_ingredient(ingredient, x, y)
+
+    def __draw_ingredient(self, ingredient, x, y):
+        """ Draws one ingredient at (x,y), raw or chopped
+        """
+        pyxel.blt(x, y, *self.__sprites["ingredients"][ingredient.preparation][ingredient.name], colkey = self.__transparent_color)
+
+
 
 
 
