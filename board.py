@@ -71,6 +71,11 @@ class Board:
                 tile = self.__kitchen[row][col]
                 pyxel.blt((col * 16), (32 + row * 16), *self.__sprites["tiles"][tile])
 
+        for position in self.__stations:
+            station = self.__stations[position]
+            if not station.is_empty:
+                self.__draw_dish(station.content, *position)
+
         self.__draw_chef(self.__chef1, self.__sprites["chef1"])
         self.__draw_chef(self.__chef2, self.__sprites["chef2"])
 
@@ -124,7 +129,11 @@ class Board:
             pyxel.blt(chef.x, chef.y, *sprites["front"], colkey = self.__transparent_color)
         else:
             pyxel.blt(chef.x, chef.y, *sprites["carry"], colkey = self.__transparent_color)
-            pyxel.blt(chef.x, (chef.y - 10), *self.__sprites["dishes"]["empty"], colkey = self.__transparent_color)
+            self.__draw_dish(chef.holding, chef.x, chef.y - 10)
+
+    def __draw_dish(self, dish, x, y):
+        pyxel.blt(x, y, *self.__sprites["dishes"]["empty"], colkey = self.__transparent_color)
+
 
 
 
