@@ -2,7 +2,7 @@ import pyxel
 import json
 from service_board import ServiceBoard
 from chef import Chef
-from station import Station, DishStack, Drawer, ChoppingBoard
+from station import Station, DishStack, Drawer, ChoppingBoard, Bin
 
 
 class Board:
@@ -116,6 +116,8 @@ class Board:
                         self.__stations[((col * 16), (32 + row * 16))] = Drawer(self.__kitchen[row][col])
                     elif self.__kitchen[row][col] == "board":
                         self.__stations[((col * 16), (32 + row * 16))] = ChoppingBoard()  
+                    elif self.__kitchen[row][col] == "bin":
+                        self.__stations[((col * 16), (32 + row * 16))] = Bin()  
                     else:
                         self.__stations[((col * 16), (32 + row * 16))] = Station()
 

@@ -81,4 +81,7 @@ class ChoppingBoard(Station):
             for ingredient in self.take():
                 chef.holding.add_ingredient(ingredient)
             
-            
+class Bin(Station):
+    def use(self, chef):
+        if not chef.hands_free and chef.holding.dish_full:
+            chef.holding.empty_dish()
