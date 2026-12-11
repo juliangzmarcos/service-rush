@@ -85,3 +85,26 @@ class Bin(Station):
     def use(self, chef):
         if not chef.hands_free and chef.holding.dish_full:
             chef.holding.empty_dish()
+
+class Equipment(Station):
+    """ A blender or a pan: it prepares what the chef puts in it.
+    """
+    def __init__(self, kind: str, recipes: dict):
+        super().__init__()
+        self.__kind = kind
+        self.__recipes = recipes
+
+    def use(self, chef):
+        """ If the chef brings a full dish, the equipment prepares it. If the chef
+        brings a full dish, the equipment prepares it; with an empty dish, he takes it out
+        """
+        if not chef.hands_free and chef.holding.dish_full and self.is_empty:
+            ingredients = chef.holding.ingredients
+            chef.holding.empty_dish()
+            dish = Dish()
+            dish.ingredients = ingredients
+            dish.prepare(self.__kind, self.__recipes)
+            self.put(dish)
+        elif not chef.hands_free and not chef.holding.dish_full and not self.is_empty:
+            cooked = self.take()
+            chef.holding.preparation = cooked.preparation

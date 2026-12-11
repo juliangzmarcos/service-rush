@@ -2,7 +2,7 @@ import pyxel
 import json
 from service_board import ServiceBoard
 from chef import Chef
-from station import Station, DishStack, Drawer, ChoppingBoard, Bin
+from station import Station, DishStack, Drawer, ChoppingBoard, Bin, Equipment
 
 
 class Board:
@@ -15,6 +15,7 @@ class Board:
         self.__service_board = ServiceBoard(data["service"], data["recipes"], data["fps"]) #added data recipes and fps bc by changing the constructor of ServiceBoard, it now requires these two arguments as well
         self.__sprites = data["sprites"]
         self.__kitchen = data["kitchen"]
+        self.__recipes = data["recipes"]
         self.__stations = {}
         self.__create_stations()
         self.__transparent_color = data["transparent_color"]
@@ -124,6 +125,8 @@ class Board:
                         self.__stations[((col * 16), (32 + row * 16))] = ChoppingBoard()  
                     elif self.__kitchen[row][col] == "bin":
                         self.__stations[((col * 16), (32 + row * 16))] = Bin()  
+                    elif self.__kitchen[row][col] == "blender" or self.__kitchen[row][col] == "pan":
+                        self.__stations[((col * 16), (32 + row * 16))] = Equipment(self.__kitchen[row][col], self.__recipes)
                     else:
                         self.__stations[((col * 16), (32 + row * 16))] = Station()
 
