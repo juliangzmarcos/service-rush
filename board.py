@@ -4,7 +4,6 @@ from service_board import ServiceBoard
 from chef import Chef
 from station import Station, DishStack
 
-
 class Board:
     def __init__(self, config_path: str): 
         """ `config_path` receives the path of the config json from the object 

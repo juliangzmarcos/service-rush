@@ -1,5 +1,5 @@
 from dish import Dish
-
+from ingredient import Ingredient
 class Station:
     """ A fixed place in the kitchen, that holds an item at a time.
     """
@@ -50,3 +50,17 @@ class DishStack(Station):
         """
         if chef.hands_free:
             chef.pick_up(Dish())
+
+class Drawer(Station):
+    """ A drawer that gives one kind of ingredient and never runs out.
+    """
+    def __init__(self, ingredient: str):
+        super().__init__()
+        self.__ingredient = ingredient
+
+    def use(self, chef):
+        """Adds the drawer's ingredient to the dish the chef is carrying.
+        """
+        if not chef.hands_free: # If the chef carries a plate
+            chef.holding.add_ingredient(Ingredient(self.__ingredient))
+    
