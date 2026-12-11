@@ -19,8 +19,8 @@ class Board:
         self.__stations = {}
         self.__create_stations()
         self.__transparent_color = data["transparent_color"]
-        self.__chef1 = Chef(*data["chef_positions"]["chef1"])
-        self.__chef2 = Chef(*data["chef_positions"]["chef2"])
+        self.__chef1 = Chef(*data["chef_positions"]["chef1"], 1)
+        self.__chef2 = Chef(*data["chef_positions"]["chef2"], 2)
         pyxel.init(*data["board_size"], title="Service Rush",
                    fps=data["fps"], display_scale=4)
         pyxel.load("assets/service-rush.pyxres")

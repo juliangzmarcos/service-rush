@@ -51,9 +51,9 @@ class DishStack(Station):
     """ A stack of plates that never runs out
     """
     def use(self, chef):
-        """ Gives the chef a new empty dish if his hands are free
+        """ Gives the chef a new empty dish if his hands are free. Only chef 2 can take dishes.
         """
-        if chef.hands_free:
+        if chef.hands_free and chef.number == 2:
             chef.pick_up(Dish())
 
 class Drawer(Station):
@@ -120,10 +120,10 @@ class Serve(Station):
     def __init__(self, service_board):
         super().__init__()
         self.__service_board = service_board
-        
+
     def use(self, chef):
-        """ If the chef brings a full dish, it is delivered and disappears
+        """ If the chef brings a full dish, it is delivered and disappears. Only chef 1 can serve.
         """
-        if not chef.hands_free and chef.holding.dish_full:
+        if not chef.hands_free and chef.holding.dish_full and chef.number == 1:
             self.__service_board.deliver_dish(chef.holding)
             chef.drop()

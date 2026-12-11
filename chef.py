@@ -1,11 +1,12 @@
 class Chef:
-    def __init__(self, x: int, y: int):
-        """ Receives the chef's starting position in pixels
+    def __init__(self, x: int, y: int, number: int):
+        """ Receives the chef's starting position in pixels and his number (1 or 2).
         """
         self.__x = x
         self.__y = y
         self.__facing = "down"
         self.__holding = None
+        self.__number = number
 
     @property
     def x(self):
@@ -14,6 +15,10 @@ class Chef:
     @property
     def y(self):
         return self.__y
+
+    @property
+    def number(self):
+        return self.__number
 
     @property
     def facing(self):
