@@ -34,12 +34,17 @@ class Station:
         return item
 
     def use(self, chef):
-        """ The chef picks up the item, or leaves the one he is carrying.
+        """ The chef picks up the item, leaves the one he is carrying, or adds his dish's 
+        ingredients to the dish on the station.
         """
         if chef.hands_free and not self.is_empty:
             chef.pick_up(self.take())
         elif not chef.hands_free and self.is_empty:
             self.put(chef.drop())
+        elif not chef.hands_free and not self.is_empty and chef.holding.dish_full and chef.holding.preparation is None and self.content.preparation is None:
+            for ingredient in chef.holding.ingredients:
+                self.content.add_ingredient(ingredient)
+            chef.holding.empty_dish()
 
 
 class DishStack(Station):
