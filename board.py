@@ -146,7 +146,10 @@ class Board:
             self.__draw_dish(chef.holding, chef.x, chef.y - 10)
 
     def __draw_dish(self, dish, x, y):
-        pyxel.blt(x, y, *self.__sprites["dishes"]["empty"], colkey = self.__transparent_color)
+        if dish.preparation is None:
+            pyxel.blt(x, y, *self.__sprites["dishes"]["empty"], colkey = self.__transparent_color)
+        else:
+            pyxel.blt(x, y, *self.__sprites["dishes"][dish.preparation], colkey = self.__transparent_color)
         for ingredient in dish.ingredients:
             self.__draw_ingredient(ingredient, x, y)
 
