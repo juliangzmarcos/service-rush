@@ -102,7 +102,7 @@
     "spanish_omelette":{
         "ingredients": [["potato", "chopped"],
                         ["onion", "chopped"],
-                        ["egg", "whole"]],
+                        ["egg", "raw"]],
         "equipment": "pan",
         "points": 12,
         "time_limit":60,
@@ -111,7 +111,7 @@
     "broken_eggs_with_chorizo":{
         "ingredients": [["potato", "chopped"],
                         ["chorizo", "chopped"],
-                        ["egg", "whole"]],
+                        ["egg", "raw"]],
         "equipment": "pan",
         "points": 12,
         "time_limit":60,
