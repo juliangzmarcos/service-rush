@@ -69,6 +69,8 @@ class Board:
             for col in range(len(self.__kitchen[row])): # row comes from the outer for: one row at a time
                 tile = self.__kitchen[row][col]
                 pyxel.blt((col * 16), (32 + row * 16), *self.__sprites["tiles"][tile])
+                if tile in self.__sprites["ingredients"]["raw"]:
+                    pyxel.blt((col * 16), (32 + row * 16), *self.__sprites["ingredients"]["raw"][tile], colkey= self.__transparent_color)
 
         for position in self.__stations:
             station = self.__stations[position]
