@@ -63,4 +63,22 @@ class Drawer(Station):
         """
         if not chef.hands_free: # If the chef carries a plate
             chef.holding.add_ingredient(Ingredient(self.__ingredient))
-    
+
+class ChoppingBoard(Station):
+    """ A chopping board that chops every ingredient that can be chopped.
+    """
+    def use(self, chef):
+        """ A full dish leaves its ingredients on the board and they are chopped;
+        an empty dish takes them back
+        """
+        if not chef.hands_free and chef.holding.dish_full and self.is_empty:
+            ingredients = chef.holding.ingredients
+            chef.holding.empty_dish()
+            for ingredient in ingredients:
+                ingredient.chop()
+            self.put(ingredients)
+        elif not chef.hands_free and not chef.holding.dish_full and not self.is_empty:
+            for ingredient in self.take():
+                chef.holding.add_ingredient(ingredient)
+            
+            
