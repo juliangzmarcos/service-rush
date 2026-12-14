@@ -31,7 +31,10 @@ class Board:
             pyxel.quit()
 
         self.__service_board.update()
-
+        if self.__service_board.service_finished:
+            if not self.__service_board.game_over and pyxel.btnp(pyxel.KEY_RETURN):
+                self.__service_board.start_next_level()
+            return
         if pyxel.btnp(pyxel.KEY_W):
             self.__move_chef(self.__chef1, "up")
         elif pyxel.btnp(pyxel.KEY_S):
@@ -89,6 +92,7 @@ class Board:
 
         self.__draw_chef(self.__chef1, self.__sprites["chef1"])
         self.__draw_chef(self.__chef2, self.__sprites["chef2"])
+        self.__draw_end_screen()
 
     def __is_floor(self, x: int, y: int):
         """ Private method because we won't use this method outside board. It returns whether the
@@ -164,6 +168,17 @@ class Board:
         """ Draws one ingredient at (x,y), raw or chopped
         """
         pyxel.blt(x, y, *self.__sprites["ingredients"][ingredient.preparation][ingredient.name], colkey = self.__transparent_color)
+
+    def __draw_end_screen(self):
+        if not self.__service_board.service_finished:
+            return 
+        pyxel.rect(36, 68, 120, 50, 0)
+        if self.__service_board.game_over:
+            pyxel.text(78, 76, "GAME OVER", 8)
+        else:
+            pyxel.text(68, 76, "LEVEL COMPLETE", 11)
+            pyxel.text(74, 96, "PRESS ENTER", 7)
+        pyxel.text(74, 86, "SCORE " + str(self.__service_board.score), 7)
 
 
 
