@@ -4,6 +4,8 @@ class Station:
     """ A fixed place in the kitchen, that holds an item at a time.
     """
     def __init__(self): # Without parameters because all of them start empty.
+        """Initialize the station as empty. 
+        """
         self.__content = None
 
     @property
@@ -60,6 +62,8 @@ class Drawer(Station):
     """ A drawer that gives one kind of ingredient and never runs out.
     """
     def __init__(self, ingredient: str):
+        """Receive the ingredient provided by the drawer and store it.
+        """
         super().__init__()
         self.__ingredient = ingredient
 
@@ -87,7 +91,11 @@ class ChoppingBoard(Station):
                 chef.holding.add_ingredient(ingredient)
             
 class Bin(Station):
+    """Trash bin where the contents of a dish are discarded. 
+    """
     def use(self, chef):
+        """Empty the dish if the chef is holding a full one, holding a full one the plate keeps in the hand.
+        """
         if not chef.hands_free and chef.holding.dish_full:
             chef.holding.empty_dish()
 
@@ -95,13 +103,15 @@ class Equipment(Station):
     """ A blender or a pan: it prepares what the chef puts in it.
     """
     def __init__(self, kind: str, recipes: dict):
+        """Receive the equipment type (blender or pan) and the recipes, and store them.
+        """
         super().__init__()
         self.__kind = kind
         self.__recipes = recipes
 
     def use(self, chef):
-        """ If the chef brings a full dish, the equipment prepares it. If the chef
-        brings a full dish, the equipment prepares it; with an empty dish, he takes it out
+        """If the chef brings a full dish, the equipment prepares it; 
+        with an empty dish, he takes it out
         """
         if not chef.hands_free and chef.holding.dish_full and self.is_empty:
             ingredients = chef.holding.ingredients
@@ -118,6 +128,8 @@ class Serve(Station):
     """ The delivery counter: the chef hands in the dish here
     """
     def __init__(self, service_board):
+        """Receive the service_board and store it to deliver dishes to it.
+        """
         super().__init__()
         self.__service_board = service_board
 

@@ -6,6 +6,8 @@ from station import Station, DishStack, Drawer, ChoppingBoard, Bin, Equipment, S
 
 
 class Board:
+    """Manage the entire game; read config.json, create the kitchen, chefs, and stations, and open the window.
+    """
     def __init__(self, config_path: str): 
         """ `config_path` receives the path of the config json from the object 
         created in main.py
@@ -27,6 +29,8 @@ class Board:
         pyxel.run(self.update, self.draw)
 
     def update(self):
+        """Update the service on each frame, stop the game if it has ended, and read the chefs' key inputs.
+        """
         if pyxel.btn(pyxel.KEY_Q):
             pyxel.quit()
 
@@ -60,6 +64,8 @@ class Board:
             self.__use_station(self.__chef2)
         
     def draw(self):
+        """Draw each frame: the top bar, the kitchen, items on the stations, the chefs, and the end banner.
+        """
         pyxel.cls(0)
         pyxel.rect(0, 0, 192, 32, 1)
         pyxel.blt(96, 8, *self.__sprites["service_board"]["star"], colkey = self.__transparent_color)
@@ -112,14 +118,14 @@ class Board:
         the kitchen
         """
         col = x // 16
-        row = (y - 32) // 16
+        row = (y - 32) // 16 # Subtract the 32 px top bar and divide by the tile size
         if col < 0 or col >= len(self.__kitchen[0]):
             return "wall"
         if row < 0 or row >= len(self.__kitchen):
             return "wall"
         return self.__kitchen[row][col]
 
-    def __create_stations(self):
+    def __create_stations(self): # The dictionary key is the station's position in pixels
         """ Goes through the kitchen map and creates a station for every tile that is not floor
         or wall and saves it in the dictionary, with its position in pixels as the key.
         """
@@ -150,6 +156,8 @@ class Board:
             self.__stations[position].use(chef)
 
     def __draw_chef(self, chef, sprites):
+        """Draw the chef facing forward or carrying an item, placing the dish above their head if holding one.
+        """
         if chef.hands_free:
             pyxel.blt(chef.x, chef.y, *sprites["front"], colkey = self.__transparent_color)
         else:
@@ -157,6 +165,8 @@ class Board:
             self.__draw_dish(chef.holding, chef.x, chef.y - 10)
 
     def __draw_dish(self, dish, x, y):
+        """Draw an empty dish or one with its preparation, with its ingredients on top.
+        """
         if dish.preparation is None:
             pyxel.blt(x, y, *self.__sprites["dishes"]["empty"], colkey = self.__transparent_color)
         else:
@@ -170,6 +180,8 @@ class Board:
         pyxel.blt(x, y, *self.__sprites["ingredients"][ingredient.preparation][ingredient.name], colkey = self.__transparent_color)
 
     def __draw_end_screen(self):
+        """Draw the end banner (GAME OVER or LEVEL COMPLETE) and the score when the service ends.
+        """
         if not self.__service_board.service_finished:
             return 
         pyxel.rect(36, 68, 120, 50, 0)

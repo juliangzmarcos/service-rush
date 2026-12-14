@@ -1,4 +1,6 @@
 class Chef:
+    """ Represent one of the two chefs; moves within their area and carries at most one dish.
+    """
     def __init__(self, x: int, y: int, number: int):
         """ Receives the chef's starting position in pixels and his number (1 or 2).
         """
@@ -10,26 +12,38 @@ class Chef:
 
     @property
     def x(self):
+        """Return the chef's horizontal position in pixels.
+        """
         return self.__x
 
     @property
     def y(self):
+        """Return the chef's vertical position in pixels.
+        """
         return self.__y
 
     @property
     def number(self):
+        """Return the chef's number (1 or 2).
+        """
         return self.__number
 
     @property
     def facing(self):
+        """Return the direction the chef is facing.
+        """
         return self.__facing
 
     @property
     def holding(self):
+        """Return the item the chef is currently carrying.
+        """
         return self.__holding
 
     @property
     def hands_free(self):
+        """Return whether the chef is carrying nothing.
+        """
         return self.__holding == None
 
     def move(self, direction: str):
@@ -38,7 +52,7 @@ class Chef:
         from Board which is the file with the pyxel library 
         """
         if direction == "up":
-            self.__y -= 16
+            self.__y -= 16 # The chef moves one tile, which is 16px
         elif direction == "down":
             self.__y += 16
         elif direction == "left":
