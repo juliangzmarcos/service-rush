@@ -2,6 +2,8 @@
 "board_size": [192, 176],
 "fps": 30,
 "transparent_color": 0,
+"tile_size": 16,
+"band_height": 32,
 
 "sprites": {
     "chef1": {

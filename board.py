@@ -17,12 +17,14 @@ class Board:
         self.__service_board = ServiceBoard(data["service"], data["recipes"], data["fps"]) #added data recipes and fps bc by changing the constructor of ServiceBoard, it now requires these two arguments as well
         self.__sprites = data["sprites"]
         self.__kitchen = data["kitchen"]
+        self.__tile_size = data["tile_size"]
+        self.__band_height = data["band_height"]
         self.__recipes = data["recipes"]
         self.__stations = {}
         self.__create_stations()
         self.__transparent_color = data["transparent_color"]
-        self.__chef1 = Chef(*data["chef_positions"]["chef1"], 1)
-        self.__chef2 = Chef(*data["chef_positions"]["chef2"], 2)
+        self.__chef1 = Chef(*data["chef_positions"]["chef1"], 1, data["tile_size"])
+        self.__chef2 = Chef(*data["chef_positions"]["chef2"], 2, data["tile_size"])
         pyxel.init(*data["board_size"], title="Service Rush",
                    fps=data["fps"], display_scale=4)
         pyxel.load("assets/service-rush.pyxres")
@@ -67,7 +69,7 @@ class Board:
         """Draw each frame: the top bar, the kitchen, items on the stations, the chefs, and the end banner.
         """
         pyxel.cls(0)
-        pyxel.rect(0, 0, 192, 32, 1)
+        pyxel.rect(0, 0, 192, self.__band_height, 1)
         pyxel.blt(96, 8, *self.__sprites["service_board"]["star"], colkey = self.__transparent_color)
         pyxel.text(114, 13, str(self.__service_board.score), 7)
         pyxel.blt(128, 8, *self.__sprites["service_board"]["failure"], colkey = self.__transparent_color)
@@ -83,9 +85,9 @@ class Board:
         for row in range(len(self.__kitchen)):
             for col in range(len(self.__kitchen[row])): # row comes from the outer for: one row at a time
                 tile = self.__kitchen[row][col]
-                pyxel.blt((col * 16), (32 + row * 16), *self.__sprites["tiles"][tile])
+                pyxel.blt((col * self.__tile_size), (self.__band_height + row * self.__tile_size), *self.__sprites["tiles"][tile])
                 if tile in self.__sprites["ingredients"]["raw"]:
-                    pyxel.blt((col * 16), (32 + row * 16), *self.__sprites["ingredients"]["raw"][tile], colkey= self.__transparent_color)
+                    pyxel.blt((col * self.__tile_size), (self.__band_height + row * self.__tile_size), *self.__sprites["ingredients"]["raw"][tile], colkey= self.__transparent_color)
 
         for position in self.__stations:
             station = self.__stations[position]
@@ -117,8 +119,8 @@ class Board:
         """ Returns the name of the tile at that position or "wall" if the position is outside
         the kitchen
         """
-        col = x // 16
-        row = (y - 32) // 16 # Subtract the 32 px top bar and divide by the tile size
+        col = x // self.__tile_size
+        row = (y - self.__band_height) // self.__tile_size # Subtract the 32px top bar and divide by the tile size
         if col < 0 or col >= len(self.__kitchen[0]):
             return "wall"
         if row < 0 or row >= len(self.__kitchen):
@@ -133,19 +135,19 @@ class Board:
             for col in range(len(self.__kitchen[row])): # row comes from the outer for: one row at a time
                 if self.__kitchen[row][col] != "floor" and self.__kitchen[row][col] != "wall":
                     if self.__kitchen[row][col] == "plates":
-                        self.__stations[((col * 16), (32 + row * 16))] = DishStack()
+                        self.__stations[((col * self.__tile_size), (self.__band_height + row * self.__tile_size))] = DishStack()
                     elif self.__kitchen[row][col] in self.__sprites["ingredients"]["raw"]:  
-                        self.__stations[((col * 16), (32 + row * 16))] = Drawer(self.__kitchen[row][col])
+                        self.__stations[((col * self.__tile_size), (self.__band_height + row * self.__tile_size))] = Drawer(self.__kitchen[row][col])
                     elif self.__kitchen[row][col] == "board":
-                        self.__stations[((col * 16), (32 + row * 16))] = ChoppingBoard()  
+                        self.__stations[((col * self.__tile_size), (self.__band_height + row * self.__tile_size))] = ChoppingBoard()  
                     elif self.__kitchen[row][col] == "bin":
-                        self.__stations[((col * 16), (32 + row * 16))] = Bin()  
+                        self.__stations[((col * self.__tile_size), (self.__band_height + row * self.__tile_size))] = Bin()  
                     elif self.__kitchen[row][col] == "blender" or self.__kitchen[row][col] == "pan":
-                        self.__stations[((col * 16), (32 + row * 16))] = Equipment(self.__kitchen[row][col], self.__recipes)
+                        self.__stations[((col * self.__tile_size), (self.__band_height + row * self.__tile_size))] = Equipment(self.__kitchen[row][col], self.__recipes)
                     elif self.__kitchen[row][col] == "serve":
-                        self.__stations[((col * 16), (32 + row * 16))] = Serve(self.__service_board)
+                        self.__stations[((col * self.__tile_size), (self.__band_height + row * self.__tile_size))] = Serve(self.__service_board)
                     else:
-                        self.__stations[((col * 16), (32 + row * 16))] = Station()
+                        self.__stations[((col * self.__tile_size), (self.__band_height + row * self.__tile_size))] = Station()
 
 
     def __use_station(self, chef):

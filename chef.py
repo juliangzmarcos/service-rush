@@ -1,7 +1,7 @@
 class Chef:
     """ Represent one of the two chefs; moves within their area and carries at most one dish.
     """
-    def __init__(self, x: int, y: int, number: int):
+    def __init__(self, x: int, y: int, number: int, tile_size: int):
         """ Receives the chef's starting position in pixels and his number (1 or 2).
         """
         self.__x = x
@@ -9,6 +9,7 @@ class Chef:
         self.__facing = "down"
         self.__holding = None
         self.__number = number
+        self.__tile_size = tile_size
 
     @property
     def x(self):
@@ -52,13 +53,13 @@ class Chef:
         from Board which is the file with the pyxel library 
         """
         if direction == "up":
-            self.__y -= 16 # The chef moves one tile, which is 16px
+            self.__y -= self.__tile_size # The chef moves one tile, which is 16 px
         elif direction == "down":
-            self.__y += 16
+            self.__y += self.__tile_size
         elif direction == "left":
-            self.__x -= 16
+            self.__x -= self.__tile_size
         elif direction == "right":
-            self.__x += 16
+            self.__x += self.__tile_size
         else:
             raise ValueError("The given direction is not valid")
 
@@ -66,13 +67,13 @@ class Chef:
         """ Returns the next position that the user is triying to go
         """
         if direction == "up":
-            return ((self.__x),(self.__y - 16))
+            return ((self.__x),(self.__y - self.__tile_size))
         elif direction == "down":
-            return ((self.__x),(self.__y + 16))
+            return ((self.__x),(self.__y + self.__tile_size))
         elif direction == "left":
-            return ((self.__x - 16),(self.__y))
+            return ((self.__x - self.__tile_size),(self.__y))
         elif direction == "right":
-            return ((self.__x + 16),(self.__y))
+            return ((self.__x + self.__tile_size),(self.__y))
         else:
             raise ValueError("The given direction is not valid")
 
